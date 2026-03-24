@@ -445,11 +445,10 @@ body.loaded {
   align-items: center;
   cursor: pointer;
   padding: 10px 0;
-  background: none;
-  border: none;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-muted);
   font-family: "Noto Sans", sans-serif;
+  user-select: none;
 }
 
 .panel-title {

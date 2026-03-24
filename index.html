@@ -78,13 +78,13 @@
     <div class="sidebar-scroll">
       <!-- Colors Panel -->
       <div class="panel" id="panel-colors">
-        <button class="panel-header" aria-expanded="true">
+        <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
           <span class="panel-title">Colors</span>
           <div class="panel-header-right">
             <button class="panel-reset" id="reset-colors" aria-label="Reset colors">Reset</button>
             <svg class="panel-chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </div>
-        </button>
+        </div>
         <div class="panel-content">
           <div class="color-row color-row-bg">
             <label class="color-label">Background</label>
@@ -104,13 +104,13 @@
 
       <!-- Typography Panel -->
       <div class="panel" id="panel-typography">
-        <button class="panel-header" aria-expanded="true">
+        <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
           <span class="panel-title">Typography</span>
           <div class="panel-header-right">
             <button class="panel-reset" id="reset-typography" aria-label="Reset typography">Reset</button>
             <svg class="panel-chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </div>
-        </button>
+        </div>
         <div class="panel-content">
           <div class="size-row"><label>Title</label><div class="stepper"><button class="step-btn step-down" data-target="title" data-min="16" data-max="120">-</button><input type="number" id="size-title" value="48" min="16" max="120" class="size-input"><button class="step-btn step-up" data-target="title" data-min="16" data-max="120">+</button><span class="size-unit">px</span></div></div>
           <div class="size-row"><label>Metadata</label><div class="stepper"><button class="step-btn step-down" data-target="meta" data-min="8" data-max="80">-</button><input type="number" id="size-meta" value="28" min="8" max="80" class="size-input"><button class="step-btn step-up" data-target="meta" data-min="8" data-max="80">+</button><span class="size-unit">px</span></div></div>
@@ -120,13 +120,13 @@
 
       <!-- Score Labels Panel -->
       <div class="panel" id="panel-labels">
-        <button class="panel-header" aria-expanded="true">
+        <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
           <span class="panel-title">Score Labels</span>
           <div class="panel-header-right">
             <button class="panel-reset" id="reset-labels" aria-label="Reset labels">Reset</button>
             <svg class="panel-chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </div>
-        </button>
+        </div>
         <div class="panel-content">
           <div class="label-row"><span class="label-dot" style="background: var(--score-1)"></span><input type="text" class="label-input" id="label-1" placeholder="Didn't Like It"></div>
           <div class="label-row"><span class="label-dot" style="background: var(--score-2)"></span><input type="text" class="label-input" id="label-2" placeholder="Decent"></div>
