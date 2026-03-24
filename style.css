@@ -222,6 +222,7 @@ body.loaded {
 
 #review {
   width: 900px;
+  min-height: 500px;
   background: var(--card-bg);
   color: var(--card-text);
   border-radius: 12px;
@@ -229,26 +230,31 @@ body.loaded {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: background-color 0.3s ease, color 0.3s ease;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
 
 #top {
+  position: relative;
   display: flex;
 }
 
-/* Poster */
+/* Poster — full size with scale(0.33) transform, positioned absolute so it
+   doesn't affect layout flow (the scaled visual size is ~270x406px) */
 #poster {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   height: 1230px;
   width: 819px;
   border-radius: 44px;
   border: 9px solid var(--card-border);
   transform: scale(0.33);
   transform-origin: top left;
-  margin-right: 30px;
   background-size: cover;
   background-position: center;
   transition: border-color 0.3s ease;
-  flex-shrink: 0;
 }
 
 .poster-placeholder {
