@@ -36,6 +36,7 @@ The card's visual appearance stays the same (it's the exported PNG), but interac
 - Press Enter (title/meta) or click away to commit. Escape to cancel.
 - No modal. `modal.js` and modal HTML are removed entirely.
 - Content saves to localStorage on each blur, using the same keys as today.
+- **Export safety:** Clicking "Save as PNG" triggers a blur on any active contenteditable field first, committing content before html2canvas captures the card. Contenteditable attributes are temporarily removed during capture to avoid rendering artifacts.
 
 ### Poster upload
 - No image loaded: dashed border area with a subtle upload icon and "Click to add poster" text
@@ -62,7 +63,7 @@ Modeled after Lightroom's right panel.
 ### Panels (top to bottom)
 
 **Colors**
-- Background color picker (large swatch + hex input)
+- Background color picker (large swatch + editable hex text input — invalid input reverts to previous value)
 - Score color pickers in a row (4 small swatches: Bad, Okay, Good, Great)
 - Reset button (small, top-right of panel header)
 
@@ -110,29 +111,41 @@ Thin, fixed bar across the top.
 Replace the current repetitive jQuery theme handlers with a data-driven system.
 
 ### Theme data structure
+
+All themes use `scoreTexts` as a 4-element array (per-score text colors) for consistency:
+
 ```js
 const themes = [
   { name: "Home", bg: "#2B384F", text: "#ffffff",
-    scores: ["#E32401", "#FFF995", "#02C7FC", "#B1FC8C"], scoreText: "#000" },
+    scores: ["#E32401", "#FFF995", "#02C7FC", "#B1FC8C"],
+    scoreTexts: ["#000", "#000", "#000", "#000"] },
   { name: "Ice", bg: "#F3F6FF", text: "#000000",
-    scores: ["#FB8A99", "#F5F06C", "#ADBBFF", "#16D7A5"], scoreText: "#000" },
+    scores: ["#FB8A99", "#F5F06C", "#ADBBFF", "#16D7A5"],
+    scoreTexts: ["#000", "#000", "#000", "#000"] },
   { name: "Pink", bg: "#E70CDF", text: "#ffffff",
     scores: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"],
     scoreTexts: ["#000", "#000", "#000", "#E70CDF"] },
   { name: "Blueberry", bg: "#13BDFF", text: "#000000",
-    scores: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"], scoreText: "#000" },
+    scores: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"],
+    scoreTexts: ["#000", "#000", "#000", "#000"] },
   { name: "Bee", bg: "#FEBF00", text: "#000000",
-    scores: ["#000", "#000", "#000", "#000"], scoreText: "#fff" },
+    scores: ["#000", "#000", "#000", "#000"],
+    scoreTexts: ["#fff", "#fff", "#fff", "#fff"] },
   { name: "Candy", bg: "#3B0C95", text: "#ffffff",
-    scores: ["#ED2E6E", "#ED2E6E", "#ED2E6E", "#ED2E6E"], scoreText: "#fff" },
+    scores: ["#ED2E6E", "#ED2E6E", "#ED2E6E", "#ED2E6E"],
+    scoreTexts: ["#fff", "#fff", "#fff", "#fff"] },
   { name: "Ocean", bg: "#1FCBE2", text: "#000000",
-    scores: ["#000", "#000", "#000", "#000"], scoreText: "#fff" },
+    scores: ["#000", "#000", "#000", "#000"],
+    scoreTexts: ["#fff", "#fff", "#fff", "#fff"] },
   { name: "Blood", bg: "#E5322F", text: "#ffffff",
-    scores: ["#ECECEC", "#ECECEC", "#ECECEC", "#ECECEC"], scoreText: "#000" },
+    scores: ["#ECECEC", "#ECECEC", "#ECECEC", "#ECECEC"],
+    scoreTexts: ["#000", "#000", "#000", "#000"] },
   { name: "Peach", bg: "#EE9882", text: "#000000",
-    scores: ["#000", "#000", "#000", "#000"], scoreText: "#fff" },
+    scores: ["#000", "#000", "#000", "#000"],
+    scoreTexts: ["#fff", "#fff", "#fff", "#fff"] },
   { name: "Forest", bg: "#38571A", text: "#ffffff",
-    scores: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"], scoreText: "#000" },
+    scores: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"],
+    scoreTexts: ["#000", "#000", "#000", "#000"] },
 ]
 ```
 
@@ -142,7 +155,7 @@ const themes = [
 - Card and sidebar pickers update to reflect new values
 - Saves to localStorage
 - No page reload — instant transition via CSS `transition` on the card
-- Poster border color derived from background (darkened automatically)
+- Poster border color derived from background (darkened by ~30% using a small HSL utility function that replaces the `pSBC`/`tinycolor.js` dependency)
 
 ### Custom overrides
 - Changing a color in the sidebar after selecting a theme overrides just that value
@@ -155,18 +168,34 @@ const themes = [
 - Keep html2canvas.js for PNG rendering
 - Download the PNG directly (remove share API / clipboard branching)
 - Export button lives in sidebar, always visible
-- Brief CSS pulse animation on export start
+- Brief CSS pulse animation on export start (0.6s ease, button not disabled during export)
 
 ---
 
-## 7. Square Layout
+## 7. Keyboard Shortcuts
+
+Keyboard shortcuts are preserved and adapted for the new UI:
+
+- **Cmd+S** — Save as PNG (triggers export)
+- **Cmd+1/2/3/4** — Set score
+- **Cmd+Shift+C** — Copy review text to clipboard
+- **Shift+Up/Down** — Increase/decrease body font size
+- **Cmd+K** — Command palette (rebuilt without jQuery)
+- **Cmd+E** — Focus the title field for inline editing (replaces "open modal")
+- **Escape** — Blur active contenteditable field
+
+Keyboard shortcuts are suppressed when a contenteditable field is focused (except Escape) to avoid conflicts with typing.
+
+---
+
+## 8. Square Layout
 
 - `square.html` is rebuilt with the same new code/styles
-- Linked from a subtle toggle in the top bar or a note in the sidebar
+- Linked from a small text link below the theme dots in the top bar (e.g., "Square layout")
 
 ---
 
-## 8. File Structure
+## 9. File Structure
 
 ```
 index.html              — single HTML file
@@ -190,20 +219,50 @@ js/
 - jQuery
 - animate.min.css
 - ionicons
-- tinycolor.js (replace pSBC with small color utility)
+- tinycolor.js (replace pSBC with small HSL color utility in themes.js)
 - modal.js (inline editing replaces modal)
 - should-i-animate.js
-- alert.js
-- keyboard.js
+- alert.js (replaced by a small toast notification utility in app.js)
+- keyboard.js (rewritten as js/keyboard.js without jQuery)
 - poster-placeholder.js
 - screenshot.js
 
-### Backward compatibility
-- All existing localStorage keys preserved so returning users keep their settings
+### Backward compatibility — localStorage key mapping
+
+All existing keys are preserved so returning users keep their settings:
+
+| Key | Purpose | Used by |
+|-----|---------|---------|
+| `media_title` | Review title text | editor.js |
+| `media_meta` | Metadata text | editor.js |
+| `media_review` | Review body (HTML with `<br/>`) | editor.js |
+| `poster_image` | Base64 poster image | poster.js |
+| `score` | Selected score (1-4) | app.js |
+| `container_background_color` | Card background | themes.js |
+| `container_text_color` | Card text color | themes.js |
+| `quick_score_color_1` through `_4` | Score background colors | themes.js |
+| `quick_score_text_color_1` through `_4` | Score text colors | themes.js |
+| `quick_score_1` through `_4` | Custom score label text | sidebar.js |
+| `text_size_title` | Title font size | sidebar.js |
+| `text_size_metadata` | Metadata font size | sidebar.js |
+| `text_size_review` | Body font size | sidebar.js |
+
+New keys added:
+| `panel_colors_collapsed` | Sidebar panel state | sidebar.js |
+| `panel_typography_collapsed` | Sidebar panel state | sidebar.js |
+| `panel_labels_collapsed` | Sidebar panel state | sidebar.js |
 
 ---
 
-## 9. What's NOT Changing
+## 10. Responsive Behavior
+
+Desktop-first. The sidebar is ~280px fixed-width (not including the 1px border). The main canvas takes the remaining space. The card centers within the canvas area.
+
+On narrow viewports (<900px), the sidebar collapses to an icon rail or hides behind a toggle. This is a secondary concern — desktop is the primary target. Mobile users are expected to use the iOS app.
+
+---
+
+## 11. What's NOT Changing
 
 - The review card's visual design (it's what gets exported)
 - The 10 theme presets and their color values
