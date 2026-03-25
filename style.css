@@ -198,7 +198,8 @@ body.loaded {
   justify-content: center;
   position: relative;
   overflow: auto;
-  background: var(--bg-page);
+  background: var(--canvas-bg, var(--bg-page));
+  transition: background-color 0.3s ease;
 }
 
 #background_image {

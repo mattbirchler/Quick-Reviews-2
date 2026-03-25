@@ -99,6 +99,7 @@ export function applyColorsFromStorage() {
   root.style.setProperty('--card-bg', bg);
   root.style.setProperty('--card-text', text);
   root.style.setProperty('--card-border', darkenColor(bg, 0.3));
+  root.style.setProperty('--canvas-bg', darkenColor(bg, 0.15));
 
   for (let i = 0; i < 4; i++) {
     const scoreColor = get(`quick_score_color_${i + 1}`, '#ccc');
