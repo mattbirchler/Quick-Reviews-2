@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSidebar();
   initExport();
   initKeyboard();
-  updateBackgroundImage();
+
   document.body.classList.add('loaded');
 });
 
@@ -33,7 +33,7 @@ function renderThemeDots() {
     dot.addEventListener('click', () => {
       applyTheme(theme);
       syncSidebarToStorage();
-      updateBackgroundImage();
+    
       container.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
       dot.classList.add('active');
     });
@@ -62,12 +62,6 @@ function initScores() {
 function activateScore(el) {
   el.classList.add('active');
   el.setAttribute('aria-checked', 'true');
-}
-
-function updateBackgroundImage() {
-  const bgImage = document.getElementById('background_image');
-  const poster = get(KEYS.POSTER);
-  if (bgImage && poster) bgImage.style.backgroundImage = poster;
 }
 
 function syncSidebarToStorage() {

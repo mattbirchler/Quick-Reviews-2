@@ -110,9 +110,6 @@ function showImage(imageUrl) {
   posterEl.style.backgroundPosition = 'center';
   if (placeholderEl) placeholderEl.style.display = 'none';
   if (overlayEl) overlayEl.style.display = '';
-  // Update background
-  const bgEl = document.getElementById('background_image');
-  if (bgEl) bgEl.style.backgroundImage = imageUrl;
 }
 
 function showPlaceholder() {
@@ -124,7 +121,6 @@ function showPlaceholder() {
 function removePoster() {
   remove(KEYS.POSTER);
   showPlaceholder();
-  document.getElementById('background_image').style.backgroundImage = 'none';
 }
 
 function showToast(msg) {
