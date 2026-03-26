@@ -10,6 +10,7 @@ const DEFAULTS = {
 
 export function initSidebar() {
   initPanelCollapse();
+  initPosterShapeToggle();
   initColorControls();
   initTypographyControls();
   initLabelControls();
@@ -33,6 +34,34 @@ function initPanelCollapse() {
       panel.dataset.collapsed = isCollapsed ? 'false' : 'true';
       header.setAttribute('aria-expanded', isCollapsed ? 'true' : 'false');
       set(key, !isCollapsed);
+    });
+  });
+}
+
+function initPosterShapeToggle() {
+  const buttons = document.querySelectorAll('.shape-btn');
+  const review = document.getElementById('review');
+  const saved = get(KEYS.POSTER_SHAPE, 'portrait');
+
+  // Apply saved shape on load
+  review.dataset.posterShape = saved;
+  buttons.forEach(btn => {
+    const isActive = btn.dataset.shape === saved;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+  });
+
+  // Handle clicks
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const shape = btn.dataset.shape;
+      review.dataset.posterShape = shape;
+      set(KEYS.POSTER_SHAPE, shape);
+      buttons.forEach(b => {
+        const isActive = b.dataset.shape === shape;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-checked', isActive ? 'true' : 'false');
+      });
     });
   });
 }
