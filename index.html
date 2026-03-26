@@ -74,6 +74,28 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-scroll">
+      <!-- Poster Panel -->
+      <div class="panel" id="panel-poster">
+        <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
+          <span class="panel-title">Poster</span>
+          <div class="panel-header-right">
+            <svg class="panel-chevron" width="12" height="12" viewBox="0 0 12 12"><path d="M3 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+        <div class="panel-content">
+          <div class="shape-toggle" role="radiogroup" aria-label="Poster aspect ratio">
+            <button class="shape-btn active" data-shape="portrait" role="radio" aria-checked="true" aria-label="Portrait poster (2:3)">
+              <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="14" height="20" rx="2"/></svg>
+              <span>Portrait</span>
+            </button>
+            <button class="shape-btn" data-shape="square" role="radio" aria-checked="false" aria-label="Square poster (1:1)">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="18" rx="2"/></svg>
+              <span>Square</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Colors Panel -->
       <div class="panel" id="panel-colors">
         <div class="panel-header" role="button" tabindex="0" aria-expanded="true">
