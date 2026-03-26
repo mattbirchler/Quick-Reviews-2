@@ -175,17 +175,6 @@ body.loaded {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
-.square-link {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 12px;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.square-link:hover {
-  color: var(--text-primary);
-}
 
 /* ============================================
    MAIN CANVAS
