@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initExport();
   initKeyboard();
 
+  initCanvasScale();
+
   document.body.classList.add('loaded');
 });
 
@@ -74,6 +76,32 @@ function syncSidebarToStorage() {
     const picker = document.getElementById(`score-color-${i}`);
     if (picker) picker.value = get(`quick_score_color_${i}`, '#ccc');
   }
+}
+
+function initCanvasScale() {
+  const canvas = document.querySelector('.main-canvas');
+  const container = document.querySelector('.review-container');
+  const review = document.getElementById('review');
+  if (!canvas || !container || !review) return;
+
+  function fitCard() {
+    // Reset scale to measure natural dimensions
+    container.style.transform = '';
+    container.style.height = '';
+    // Temporarily hide overflow so the card doesn't inflate canvas width
+    canvas.style.overflow = 'hidden';
+    const cardWidth = review.offsetWidth;
+    const availableWidth = canvas.clientWidth - 40; // 20px padding each side
+    canvas.style.overflow = '';
+    if (availableWidth < cardWidth) {
+      const scale = availableWidth / cardWidth;
+      container.style.transform = `scale(${scale})`;
+      container.style.height = `${review.offsetHeight * scale}px`;
+    }
+  }
+
+  fitCard();
+  window.addEventListener('resize', fitCard);
 }
 
 window.showToast = function(msg, delayMs = 3000) {
