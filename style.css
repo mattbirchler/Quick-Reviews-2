@@ -236,6 +236,19 @@ body.loaded {
   transition: border-color 0.3s ease;
 }
 
+/* Square poster override — applied via data attribute on #review */
+[data-poster-shape="square"] #poster {
+  width: 1230px;
+}
+
+[data-poster-shape="square"] #review_text {
+  margin-left: 427px;
+}
+
+[data-poster-shape="square"] #text {
+  width: 428px;
+}
+
 .poster-placeholder {
   position: absolute;
   inset: 0;
