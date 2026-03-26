@@ -26,6 +26,7 @@ export const KEYS = {
   PANEL_COLORS: 'panel_colors_collapsed',
   PANEL_TYPO: 'panel_typography_collapsed',
   PANEL_LABELS: 'panel_labels_collapsed',
+  POSTER_SHAPE: 'poster_shape',
 };
 
 export function get(key, fallback = '') {
