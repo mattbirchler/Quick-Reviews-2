@@ -481,6 +481,44 @@ body.loaded {
   padding: 12px 0;
 }
 
+/* Poster Shape Toggle */
+.shape-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.shape-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 11px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.shape-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.shape-btn.active {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.shape-btn svg {
+  stroke: currentColor;
+}
+
 /* Color Controls */
 .color-row {
   display: flex;
